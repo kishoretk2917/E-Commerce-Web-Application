@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Shopping Cart</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="navbar">
+
+<div class="logo">
+🛒 Future Shop
+</div>
+
+<div class="nav-links">
+
+<a href="/products">
+<button>Continue Shopping</button>
+</a>
+
+</div>
+
+</div>
+
+<h1 style="color:#ff4b2b;text-align:center;margin-bottom:30px;">
+🛒 Your Shopping Cart
+</h1>
+
+{% if cart %}
+
+{% for product in cart %}
+
+<div class="cart-item">
+
+<div>
+
+<h2>{{ product.name }}</h2>
+
+<p>Price : ₹{{ product.price }}</p>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+<div class="total">
+
+Total : ₹{{ total }}
+
+</div>
+
+<br>
+
+<center>
+
+<a href="/checkout">
+
+<button>
+
+Proceed to Checkout
+
+</button>
+
+</a>
+
+</center>
+
+{% else %}
+
+<center>
+
+<h2>Your Cart is Empty 😔</h2>
+
+<br>
+
+<a href="/products">
+
+<button>
+
+Shop Now
+
+</button>
+
+</a>
+
+</center>
+
+{% endif %}
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Products</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="navbar">
+
+<div class="logo">
+
+🛒 Future Shop
+
+</div>
+
+<div class="nav-links">
+
+<a href="/">
+<button>Home</button>
+</a>
+
+<a href="/cart">
+<button>Cart</button>
+</a>
+
+<a href="/login">
+<button>Login</button>
+</a>
+
+</div>
+
+</div>
+
+<h1 style="text-align:center;color:#ff4b2b;margin-top:20px;">
+Our Products
+</h1>
+
+<div class="products">
+
+{% for product in products %}
+
+<div class="card">
+
+<img src="{{ url_for('static', filename='images/' + product.image) }}" alt="{{ product.name }}">
+
+<h3>{{ product.name }}</h3>
+
+<div class="price">
+₹{{ product.price }}
+</div>
+
+<a href="/add_to_cart/{{ product.id }}">
+<button>Add to Cart</button>
+</a>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+</body>
+
+</html>
